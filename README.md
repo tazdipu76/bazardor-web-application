@@ -1,36 +1,141 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🛒 BazarDor – Daily Market Price Tracker
 
-## Getting Started
+**BazarDor** is a web application that helps users track and compare the prices of essential daily products across different local markets in Bangladesh.
 
-First, run the development server:
+🔗 **Live Demo:** [Visit BazarDor](YOUR_LIVE_DEMO_URL)
+
+---
+
+## 📌 Project Overview
+
+BazarDor makes it easier for people to stay informed about everyday market prices. Users can explore essential products, track price increases and decreases, and compare product prices across different local markets.
+
+The platform provides product details and market-wise price comparisons so users can make better purchasing decisions.
+
+## ✨ Key Features
+
+- **Product Price Tracking:** Explore the latest prices of essential daily products.
+- **Price History:** Track how product prices have increased or decreased over time.
+- **Market-wise Price Comparison:** Compare the prices of the same product across different local markets.
+- **Product Details:** View detailed product information and price comparisons.
+- **User Authentication:** Sign up and sign in using email and password.
+- **Social Authentication:** Sign in with Google and GitHub.
+- **Protected Routes:** Restrict access to authorized users for protected pages.
+- **Responsive Design:** Enjoy a user-friendly experience across different devices.
+
+## 🛠️ Technologies Used
+
+### Frontend
+- Next.js
+- React
+- TypeScript
+- Tailwind CSS
+- shadcn/ui
+
+### Backend & Database
+- MongoDB
+- Better Auth
+
+### Authentication
+- Better Auth
+- Google OAuth
+- GitHub OAuth
+- Email & Password Authentication
+
+### Additional Tools
+- React Hot Toast
+- React Icons
+
+## 📸 Screenshots
+
+### 🏠 Home Page
+
+![BazarDor Home Page](./screenshots/home.jpeg)
+
+### 🛍️ Products Page
+
+![BazarDor Products Page](./screenshots/products.png)
+
+### 📦 Product Details Page
+
+![BazarDor Product Details Page](./screenshots/product-details.jpeg)
+
+## ⚙️ Installation & Setup
+
+Follow these steps to run the project locally.
+
+### 1. Clone the repository
+
+```bash
+git clone YOUR_GITHUB_REPOSITORY_URL
+```
+
+### 2. Navigate to the project directory
+
+```bash
+cd bazardor-web-application
+```
+
+### 3. Install dependencies
+
+```bash
+npm install
+```
+
+### 4. Configure environment variables
+
+Create a `.env.local` file in the root directory and add the required environment variables.
+
+```env
+# Database
+MONGODB_URI=
+
+# Better Auth
+BETTER_AUTH_SECRET=
+BETTER_AUTH_URL=
+
+# Google OAuth
+GOOGLE_CLIENT_ID=
+GOOGLE_CLIENT_SECRET=
+
+# GitHub OAuth
+GITHUB_CLIENT_ID=
+GITHUB_CLIENT_SECRET=
+```
+
+Add any additional environment variables required by your project configuration.
+
+### 5. Run the development server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 📁 Project Screenshots Structure
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Keep your screenshots inside a `screenshots` folder in the project root:
 
-## Learn More
+```text
+bazardor-web-application/
+├── screenshots/
+│   ├── home.png
+│   ├── products.png
+│   └── product-details.png
+├── src/
+├── public/
+├── package.json
+└── README.md
+```
 
-To learn more about Next.js, take a look at the following resources:
+## 🚀 Future Improvements
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- Add more local markets and product categories.
+- Improve historical price tracking with interactive charts.
+- Provide more detailed market-wise price analytics.
+- Add advanced product search and filtering.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+---
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+**BazarDor – Know the Price. Compare the Market. Shop Smarter.**
