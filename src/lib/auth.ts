@@ -3,10 +3,10 @@ import { betterAuth } from "better-auth";
 import { nextCookies } from "better-auth/next-js";
 import { MongoClient } from "mongodb";
 
-const mongoUri = process.env.BETTER_AUTH_MONGO_URI;
+const mongoUri = process.env.MONGODB_URI;
 
 if (!mongoUri) {
-  throw new Error("BETTER_AUTH_MONGO_URI is not defined");
+  throw new Error("MONGODB_URI is not defined");
 }
 
 const client = new MongoClient(mongoUri);
@@ -42,6 +42,7 @@ export const auth = betterAuth({
           google: {
             clientId: googleClientId,
             clientSecret: googleClientSecret,
+            overrideUserInfoOnSignIn: true,
           },
         }
       : {}),

@@ -1,21 +1,11 @@
 import { ShoppingCart } from "lucide-react";
+import { headers } from "next/headers";
 import Link from "next/link";
+import { auth } from "@/lib/auth";
 import { cn } from "@/lib/utils";
-import type { Item } from "@/types/item.type";
+import type { Category, Item } from "@/types/item.type";
 import { Marquee } from "../../marquee";
 import { ProfileDropdown } from "./profile-dropdown";
-
-interface Category {
-  id?: string | number;
-  _id?: string;
-  name?: string;
-  nameBn?: string;
-  bn_name?: string;
-  title?: string;
-  icon?: string;
-  image?: string;
-  category?: string;
-}
 
 const navItems = async (): Promise<Category[]> => {
   const res = await fetch(
@@ -58,17 +48,23 @@ const getBanglaDate = () => {
 };
 
 const Navbar = async () => {
-  const [navItemsArray, allItems] = await Promise.all([
+  const requestHeaders = await headers();
+  const [navItemsArray, allItems, session] = await Promise.all([
     navItems(),
     loadAllItems(),
+    auth.api.getSession({ headers: requestHeaders }),
   ]);
 
   const banglaDate = getBanglaDate();
   const marqueeItems = allItems.slice(0, 8);
 
+  const user = session?.user;
+  const userName = user?.name || user?.email?.split("@")[0] || "User";
+  const userAvatar = user?.image || undefined;
+
   return (
     <header className="w-full bg-background">
-      {/* টপ বার: লোগো + বাংলা তারিখ এবং ডানে Profile Dropdown */}
+      {/* টপ বার: লোগো + বাংলা তারিখ এবং ডানে Profile Dropdown অথবা Auth Buttons */}
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
         <Link href="/" className="flex items-center gap-3.5">
           <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#047835] text-white shadow-sm">
@@ -82,7 +78,24 @@ const Navbar = async () => {
           </div>
         </Link>
 
-        <ProfileDropdown name="Rezwan" />
+        {user ? (
+          <ProfileDropdown name={userName} avatarUrl={userAvatar} />
+        ) : (
+          <div className="flex items-center gap-6">
+            <Link
+              href="/login"
+              className="text-sm font-medium text-foreground transition-colors hover:text-[#047835]"
+            >
+              সাইন ইন
+            </Link>
+            <Link
+              href="/signup"
+              className="rounded-lg bg-[#047835] px-5 py-2.5 text-sm font-medium text-white shadow-sm transition-colors hover:bg-[#03632b]"
+            >
+              সাইন আপ
+            </Link>
+          </div>
+        )}
       </div>
 
       {/* ক্যাটাগরি লিস্ট */}

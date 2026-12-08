@@ -12,7 +12,7 @@ export interface NavLinkItemProps {
 export default function NavLinkItem({ href, title, icon }: NavLinkItemProps) {
   const pathname = usePathname();
 
-  const categoryPath = `/productsByCategory/${href}`;
+  const categoryPath = `/products/${encodeURIComponent(href)}`;
   const isActive = pathname === categoryPath;
 
   return (
