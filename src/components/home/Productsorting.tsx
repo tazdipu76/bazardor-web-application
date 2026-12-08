@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import ItemCard from "./ItemCard";
+import ItemCard from "@/components/home/ItemCard";
 
 interface PriceChange {
   dir: "up" | "down" | "flat";

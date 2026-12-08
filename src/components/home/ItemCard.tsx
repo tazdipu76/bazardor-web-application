@@ -13,11 +13,6 @@ export interface ItemCardProps {
   };
 }
 
-const toBanglaDigits = (num: number | string) => {
-  const banglaDigits = ["০", "১", "২", "৩", "৪", "৫", "৬", "৭", "৮", "৯"];
-  return String(num).replace(/\d/g, (digit) => banglaDigits[Number(digit)]);
-};
-
 export default function ItemCard({
   categoryId,
   productId,
@@ -33,38 +28,38 @@ export default function ItemCard({
   const badgeColor = isUp
     ? "bg-red-50 text-red-600"
     : isDown
-      ? "bg-emerald-50 text-emerald-600"
-      : "bg-gray-100 text-gray-600";
+      ? "bg-green-50 text-green-600"
+      : "bg-gray-50 text-gray-600";
 
-  const arrowSymbol = isUp ? "▲" : isDown ? "▼" : "—";
+  const arrowSymbol = isUp ? "▲" : isDown ? "▼" : "•";
 
   return (
     <Link
-      href={`/products/${categoryId}/${productId}`}
-      className="block w-full rounded-2xl border border-gray-100 bg-white p-5 shadow-xs transition-all hover:border-gray-200 hover:shadow-md"
+      href={`/productsByCategory/${categoryId}/${productId}`}
+      className="block w-full max-w-sm rounded-2xl border border-gray-100 bg-white p-4 shadow-sm transition-all hover:shadow-md sm:p-5"
     >
       <div className="flex items-center gap-4">
-        <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-gray-50 p-2">
-          <span className="text-3xl" role="img" aria-label={nameBn}>
+        <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-xl bg-gray-50 p-2">
+          <span className="text-4xl" role="img" aria-label={nameBn}>
             {image}
           </span>
         </div>
 
         <div className="flex flex-col">
           <h3 className="text-lg font-bold text-gray-900">{nameBn}</h3>
-          <span className="text-xs text-gray-500">প্রতি {unit}</span>
+          <span className="text-sm text-gray-500">প্রতি {unit}</span>
         </div>
       </div>
 
-      <div className="mt-5 flex items-end justify-between pt-2">
+      <div className="mt-4 flex items-end justify-between border-t border-gray-50 pt-4">
         <div className="flex flex-col">
           <span className="text-xs text-gray-500">আজকের দাম</span>
 
-          <div className="mt-0.5 flex items-baseline gap-1.5">
-            <span className="text-2xl font-extrabold tracking-tight text-gray-900">
-              {toBanglaDigits(today)}
+          <div className="flex items-baseline gap-1.5">
+            <span className="text-2xl font-bold tracking-tight text-gray-900">
+              {today}
             </span>
-            <span className="text-xs font-medium text-gray-600">টাকা</span>
+            <span className="text-sm font-medium text-gray-700">টাকা</span>
           </div>
         </div>
 
@@ -72,7 +67,7 @@ export default function ItemCard({
           className={`flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold ${badgeColor}`}
         >
           <span>{arrowSymbol}</span>
-          <span>{toBanglaDigits(Math.abs(change.pct).toFixed(1))}%</span>
+          <span>{change.pct}%</span>
         </div>
       </div>
     </Link>
