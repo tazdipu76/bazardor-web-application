@@ -2,7 +2,7 @@
 
 **BazarDor** is a web application that helps users track and compare the prices of essential daily products across different local markets in Bangladesh.
 
-🔗 **Live Demo:** [Visit BazarDor](YOUR_LIVE_DEMO_URL)
+🔗 **Live Demo:** [Visit BazarDor](https://bazardor-web-application.vercel.app/)
 
 ---
 
